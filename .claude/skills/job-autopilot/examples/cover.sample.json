@@ -1,0 +1,10 @@
+{
+  "title": "Alex Rivera - Cover Letter - Example Inc",
+  "name": "Alex Rivera",
+  "contact": "Austin, TX • +1 (555) 010-0100 • alex@example.com",
+  "date": "December 4, 2026",
+  "to": ["Hiring Team", "Example Inc"],
+  "re": "Senior Platform Architect",
+  "salutation": "Dear Example Inc Hiring Team,",
+  "paras": ["Why this role.", "Matching accomplishment from the resume.", "Close."]
+}

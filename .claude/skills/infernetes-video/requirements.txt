@@ -1,0 +1,7 @@
+# Drawing: pycairo (ships wheels on Windows/macOS); on Linux/WSL use cairocffi, which needs only the system libcairo2, no build headers
+pycairo>=1.25; sys_platform != "linux"
+cairocffi>=1.6; sys_platform == "linux"
+numpy>=1.26
+soundfile>=0.12
+kokoro-onnx>=0.4
+# Chatterbox (cloned voice) lives in its own venv in your voice folder: pip install chatterbox-tts

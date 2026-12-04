@@ -1,0 +1,25 @@
+# personal-ops: ONE shared Python environment (.venv at the project root) and ONE package list (this file) for
+# every skill in .claude/skills/. ./claude.sh installs [project].dependencies into .venv.
+#
+# Adding a skill or package: put it in the list below, under a comment naming the skill(s) that need it, then
+# re-run ./claude.sh. Bibhu's cloned voice (Chatterbox + PyTorch) is the one exception: it pins versions that would
+# clash here, so it lives in contexts/voice/.venv, also built by ./claude.sh.
+
+[project]
+name = "personal-ops"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+  # infernetes-video: drawing (pycairo ships wheels on Windows/macOS; on Linux/WSL cairocffi needs only libcairo2)
+  "pycairo>=1.25; sys_platform != 'linux'",
+  "cairocffi>=1.6; sys_platform == 'linux'",
+  # infernetes-video: audio and Kokoro draft narration
+  "numpy>=1.26",
+  "soundfile>=0.12",
+  "kokoro-onnx>=0.4",
+  # job-autopilot: profile, PDFs, .docx resumes, Excel tracker
+  "pyyaml>=6",
+  "reportlab>=4",
+  "python-docx>=1.1",
+  "openpyxl>=3.1",
+]

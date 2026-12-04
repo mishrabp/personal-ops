@@ -1,0 +1,10 @@
+{
+  "reference_wav": "bibhu_voice_reference_v2.wav",
+  "exaggeration": 0.35,
+  "cfg_weight": 0.5,
+  "temperature": 0.7,
+  "seed": 42,
+  "max_chars": 160,
+  "sentence_gap_s": 0.25,
+  "scene_gap_s": 0.6
+}

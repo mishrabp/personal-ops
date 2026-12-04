@@ -1,0 +1,21 @@
+# Generated Infernetes video deliverables
+/outputs/inferenetes-videos/
+
+# Infernetes skill: downloaded at setup time, not committed
+/.claude/skills/infernetes-video/assets/emoji/
+__pycache__/
+*:Zone.Identifier
+
+# Cloned voice: reference recordings are never committed; Chatterbox env is rebuilt by claude.sh
+/contexts/voice/*.wav
+/contexts/voice/.venv/
+
+# Project Python env, rebuilt by claude.sh
+/.venv/
+
+# job-autopilot: personal data (profile, tracker, shortlist, tailored PDFs; source resumes), never committed
+/outputs/job-autopilot/
+/contexts/resumes/
+
+# Secrets
+.env

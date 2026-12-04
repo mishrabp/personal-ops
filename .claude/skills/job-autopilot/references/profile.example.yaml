@@ -1,0 +1,127 @@
+# job-autopilot profile: copy to outputs/job-autopilot/job-autopilot.yaml (from the project root) and fill in.
+# This file holds personal data. It is listed in .gitignore; never commit it.
+# Every value marked CHANGE_ME must be replaced before the skill will run.
+
+identity:
+  first_name: CHANGE_ME
+  last_name: CHANGE_ME
+  email: CHANGE_ME@example.com
+  phone: "+1 (555) 555-5555"        # CHANGE_ME
+  resume_location: "City, ST"        # shown on resume/cover letter
+  form_location: "City, ST (Metro area)"   # for single free-text "Location" fields
+  address:                           # form fields only; never on resume or cover letter
+    street: CHANGE_ME
+    city: CHANGE_ME
+    state: CHANGE_ME
+    zip: CHANGE_ME
+    country: United States
+  links:
+    linkedin: linkedin.com/in/CHANGE_ME
+    github: ""
+    website: ""
+
+work_authorization:
+  authorized_in_us: true
+  status_text: "Authorized to work in the U.S."   # e.g. "U.S. Citizen", "Permanent Resident"
+  needs_sponsorship_now_or_future: false
+  over_18: true
+  security_clearance: none
+
+employment:
+  current_employer: CHANGE_ME
+  current_title: CHANGE_ME
+  currently_employed: true
+  # "Have you previously worked for <company>?" Anything not listed => No.
+  previously_employed_by: []         # e.g. ["Dell", "NTT Data"]
+  notice_period: "2 weeks"
+  earliest_start_offset_days: 14
+  willing_to_relocate: false
+  max_travel_pct: 25
+  shifts: "Regular (day shift)"
+  overtime_ok: true
+  non_compete: false
+  background_check_ok: true
+  drug_test_ok: true
+  relatives_at_company: false
+  desired_pay:                       # used only when a field REQUIRES a number
+    salary: 160000
+    hourly: 80
+  contract_terms: ["W2", "1099"]     # add "C2C" only if you have a corporation
+
+# Used verbatim for "years of X" questions. Anything not listed => skip the job.
+years_experience:
+  total_it: 0                        # CHANGE_ME
+  # kubernetes: 4
+  # azure: 4
+  # terraform: 4
+
+education:                           # exactly as it should appear on the resume
+  - degree: CHANGE_ME
+    school: CHANGE_ME
+    level: "Bachelor's"
+    field: CHANGE_ME
+    graduation_year: null            # form use only, and only if a field requires it
+highest_education: CHANGE_ME
+
+certifications: []                   # exactly as they should appear
+
+eeo:                                 # voluntary self-ID answers; use "Decline to self-identify" for any you prefer not to answer
+  race_ethnicity: "Decline to self-identify"
+  hispanic_latino: "Decline to self-identify"
+  veteran: "Decline to self-identify"
+  disability: "Decline to self-identify"
+  gender: "Decline to self-identify"
+  other: "Decline to self-identify"
+
+consent:
+  sms: false                         # tick only if required to submit
+  marketing: false
+
+# Base resumes, one per job type; the skill picks the best one for each job description, tailors a copy, and never
+# modifies these files. By default it uses every resume in resumes_dir (relative to the project root), skipping file names
+# marked old/archive/draft/backup/copy, and reads the job type from the name after the last " - "
+# (e.g. "First Last - DevOps Architect.pdf" -> "DevOps Architect").
+resumes_dir: "contexts/resumes"
+# Optional: list them instead, to describe each one's target jobs in more detail (the list then replaces the folder scan).
+# resumes:
+#   - file: "contexts/resumes/First Last - Azure Solution Architect.pdf"
+#     use_for: "Azure/cloud solution architecture: landing zones, migration, solution design, governance, pre-sales"
+#   - file: "contexts/resumes/First Last - DevOps Architect.pdf"
+#     use_for: "DevOps/platform/SRE: CI/CD, Kubernetes/AKS, Terraform/IaC, observability, developer platforms"
+#   - file: "contexts/resumes/First Last - Gen AI or LLMOps Architect.pdf"
+#     use_for: "Gen AI/LLMOps/MLOps: LLM apps, RAG, Azure OpenAI/AI Foundry, agents, model deployment and evaluation"
+
+resume_rules:
+  hide_graduation_years: true
+  max_pages: 3
+
+search:
+  title_groups:                      # priority order: group 1 ranks above group 2, etc.
+    - name: "Primary"
+      titles: ["CHANGE_ME"]
+    # - name: "Secondary"
+    #   titles: ["Cloud Architect", "DevOps Architect"]
+  max_posting_age_hours: 72
+  locations:
+    remote_country: "United States"
+    hybrid_metros:
+      - name: "CHANGE_ME (e.g. Dallas-Fort Worth)"
+        max_office_days_per_week: 3
+  employment_types: ["Full-time", "Contract W2", "Contract 1099"]
+  min_salary: 0
+  min_hourly: 0
+  min_years_required: 5              # skip postings explicitly junior or asking for fewer years
+  max_travel_pct: 25
+  sources: ["linkedin", "dice", "gmail_alerts", "simplify", "remote100k", "builtin", "google_jobs"]   # gmail_alerts = LinkedIn/Dice job-alert emails
+
+blocked_sites: ["indeed.com"]        # never opened; jobs only there become USER ACTION
+
+limits:
+  daily_cap: 3                       # max applications SUBMITTED per calendar day
+  timezone: "America/Chicago"
+  max_shortlist_per_run: 15          # max new jobs listed for approval per search run
+
+output:                              # relative to this file, so everything stays in outputs/job-autopilot/
+  applications_dir: "applications"
+  tracker: "applications/job_apps.csv"   # source of truth, append-only
+  excel: "job_tracker.xlsx"          # Excel view, rebuilt after every change (your Response / Follow-up / notes kept)

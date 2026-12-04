@@ -1,0 +1,16 @@
+{
+  "title": "Alex Rivera - Resume - Platform Architect",
+  "name": "ALEX RIVERA",
+  "headline": "Platform Architect | Kubernetes & Cloud-Native | Infrastructure as Code",
+  "contact": "Austin, TX • +1 (555) 010-0100 • alex@example.com • linkedin.com/in/example",
+  "summary": "Sample summary. Replace every line with facts from your own resume.",
+  "competencies": [["Platforms", "Kubernetes · Helm · Terraform"], ["Cloud", "Azure · AWS"]],
+  "experience": [
+    {"employer": "Example Corp", "location": "Austin, TX", "roles": [
+      {"title": "Platform Architect", "dates": "Jan 2022 – Present",
+       "blurb": "Owns the shared Kubernetes platform.",
+       "bullets": ["Sample bullet one.", "Sample bullet two."]}]}
+  ],
+  "education": ["B.S., Computer Science, Example University"],
+  "certs": "CKA · Terraform Associate"
+}
