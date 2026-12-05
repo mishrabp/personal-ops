@@ -7,12 +7,14 @@
 ## Voice & Persona
 - **Tone:** Inquisitive, fast-paced, authoritative, lucid, lightly witty (dry, subtle humor, never slapstick).
 - **Inspiration:** Veritasium, 3Blue1Brown, Kurzgesagt, Cleo Abram, Sabine Hossenfelder.
-- **Narrative Structure:** 
+- **Narrative Structure:** (after the silent title card)
+  0. Problem Statement (explain the problem well first, to build interest and curiosity: relatable situation → stakes → curiosity gap → open question; clear, never clickbait), then the presenter intro + Disclaimer
   1. The Counter-Intuitive Hook (0:00–0:45)
   2. The Common Misconception (0:45–2:00)
   3. First-Principles Breakdown & Analogy (2:00–6:00)
   4. Real-World Engineering Reality / How it Breaks (6:00–8:30)
   5. The Frontier / What’s Next (8:30–10:00+)
+  6. Sources & References slide (always the last thing in the video)
 
 ## Vocabulary & Prohibited Tropes
 - **Banned Clichés:** "Buckle up," "In today's fast-paced digital world," "Dive deep," "Without further ado," "Game-changer."

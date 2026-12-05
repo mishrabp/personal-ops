@@ -9,6 +9,7 @@ the project skills in `.claude/skills/`; run every command from this folder (the
 |---|---|---|
 | `infernetes-video` | Infernetes explainer videos: main video, Shorts, thumbnails, docs; draft voice Kokoro `hm_omega`, final voice Bibhu's (Chatterbox) | **LOCKED** (see below) |
 | `job-autopilot` | Finds matching jobs, lists them in `outputs/job-autopilot/applications/Shortlist.md` for approval, tailors resumes from `contexts/resumes/` and applies to the approved ones | Editable |
+| `youtube-playlist` | Creates a 10–20 song playlist for a genre in Bibhu's YouTube account via the YouTube Data API (OAuth client + token in `contexts/youtube/`, git-ignored) | Editable |
 | `dummy` | Minimal example skill | Editable |
 
 ## Locked skills
@@ -20,7 +21,7 @@ this table.
 
 | Skill | Locked on | Unlock with |
 |---|---|---|
-| `.claude/skills/infernetes-video/` | 2026-12-04 | "unlock the skill" / "unlock the infernetes skill" |
+| `.claude/skills/infernetes-video/` | 2026-12-04 (re-locked after the Problem Statement opening (built for curiosity) + Sources ending changes) | "unlock the skill" / "unlock the infernetes skill" |
 
 - Locking means: the skill's files are read-only on disk and its SKILL.md opens with a LOCKED notice.
   - Lock: `find .claude/skills/<skill> -type f -not -path '*/assets/emoji/*' -exec chmod a-w {} +`
@@ -31,8 +32,8 @@ this table.
 
 ## Outputs
 
-Skills write only under `outputs/`: `outputs/inferenetes-videos/<topic>/` and `outputs/job-autopilot/` (including
-the job-autopilot profile `job-autopilot.yaml`). Nothing generated goes anywhere else in the project.
+Skills write only under `outputs/`: `outputs/inferenetes-videos/<topic>/`, `outputs/job-autopilot/` (including
+the job-autopilot profile `job-autopilot.yaml`) and `outputs/youtube-playlist/`. Nothing generated goes anywhere else in the project.
 
 ## Setup and dependencies
 
@@ -48,7 +49,8 @@ the job-autopilot profile `job-autopilot.yaml`). Nothing generated goes anywhere
 
 ## Personal data (never commit)
 
-- Git-ignored, keep it that way: `contexts/voice/*.wav` (voice reference), `contexts/resumes/`,
+- Git-ignored, keep it that way: `contexts/voice/*.wav` (voice reference), `contexts/resumes/`, `contexts/youtube/`
+  (YouTube OAuth client and token), `outputs/youtube-playlist/`,
   `outputs/job-autopilot/` (profile, tracker, shortlist, tailored resumes), `.env`.
 - `contexts/profile/` (presenter intro + photo) is committed to the private GitHub repo `mishrabp/personal-ops` (Bibhu
   approved, 2026-12-04). Ask before making the repo public or pushing it anywhere else.

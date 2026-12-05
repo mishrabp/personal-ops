@@ -22,4 +22,8 @@ dependencies = [
   "reportlab>=4",
   "python-docx>=1.1",
   "openpyxl>=3.1",
+  # youtube-playlist: YouTube Data API v3 with the user's OAuth sign-in
+  "google-api-python-client>=2.100",
+  "google-auth-oauthlib>=1.2",
+  "google-auth-httplib2>=0.2",
 ]

@@ -7,7 +7,8 @@ Engine contract (see scripts/engine.py):
   * Content is drawn in 1920x1080 space (Shorts: 1080x1920). Keep content inside y 170..880 so header and captions stay clear
     (Shorts: y 420..1450).
   * Never fade the first frame; the engine prepends the 3.0 s starting banner (MAIN.opening) and the Short hook card.
-  * Opening order is mandatory: 3.0 s title banner, mood-setting context scene, quick presenter intro, then numbered topic flow.
+  * Opening order is mandatory: 3.0 s title banner, Problem Statement scene, quick presenter intro, then numbered topic flow.
+  * Ending is mandatory: MAIN.sources is never empty; the engine appends the Sources & References slide as the last scene.
   * Leave 0.8 s or more between major steps and 1.2 s or more between chapters. A main video must be <= 900 seconds; split it into numbered parts if needed.
 
 This example is a tiny 3-chapter explainer ("What happens when you type a URL") that exercises every helper.
@@ -17,7 +18,7 @@ from engine import *   # noqa: F401,F403  Scene, Video, Seq, M, N, ramp, win, pa
 
 SLUG = "dns-in-plain-english"          # must equal the outputs/inferenetes-videos/<slug>/ folder name
 SERIES = "NETWORKING · DNS"
-CHAPTERS = ["Context", "Presenter", "The hook", "Vocabulary", "The lookup, step by step"]
+CHAPTERS = ["Problem Statement", "Presenter", "The hook", "Vocabulary", "The lookup, step by step"]
 
 
 # ---------------------------------------------------------------- draw functions (one per visual beat)
@@ -71,10 +72,15 @@ OPENING = dict(kicker="DNS · EXPLAINED SIMPLY", line1="What happens when",
                side=[("shop.contoso", CYAN, False), ("93.184.216.34", AMBER, False), ("TTL 300", VIOLET, False)],
                footer="Domains · Resolvers · Records · ", footer_hi="in plain English")
 
-def context_visual(d, t, s):
-    d.card(280, 300, 1360, 300, "WHY THIS MATTERS", AMBER, ramp(t, 0.0), hi=1)
-    d.text("Every click names somewhere on the internet.", 960, 430, 40, WHITE, ramp(t, s.at(0)), align="c")
-    d.text("The network needs a number to get there.", 960, 500, 32, MUTED, ramp(t, s.at(1)), align="c")
+def problem_visual(d, t, s):
+    """Problem Statement: build curiosity. Relatable moment -> stakes -> curiosity gap -> open question. No solution yet."""
+    d.card(280, 210, 1360, 600, "THE PROBLEM", AMBER, ramp(t, 0.0), hi=1)
+    d.mono("curl https://shop.contoso.com", 960, 310, 34, CYAN, ramp(t, s.at(0)), align="c")
+    d.mono("Could not resolve host", 960, 370, 34, AMBER, ramp(t, s.at(0)), align="c")
+    d.text("Servers fine. Network fine. Shop unreachable.", 960, 460, 34, WHITE, ramp(t, s.at(1)), align="c")
+    d.text("Computers route by number, people remember names.", 960, 540, 30, MUTED, ramp(t, s.at(2)), align="c")
+    d.text("A tiny lookup you never see happens before every click.", 960, 600, 30, MUTED, ramp(t, s.at(3)), align="c")
+    d.text("So how does a name become a route, in milliseconds?", 960, 700, 38, WHITE, ramp(t, s.at(4)), align="c")
 
 
 def presenter_visual(d, t, s):
@@ -92,19 +98,22 @@ MAIN = Video(
     sources=[("IETF", "RFC 1034 · Domain names, concepts and facilities", "rfc-editor.org/rfc/rfc1034")],
     scenes=[
         Scene(0, CHAPTERS[0], [
-            "A web address names somewhere real on the internet.",
-            "Before the page loads, the browser has to translate that name into a route.",
-        ], context_visual),
+            "You type shop dot contoso dot com, press Enter, and get: could not resolve host.",
+            "The servers are up. The network is fine. Yet every customer sees an error, and every minute costs sales.",
+            "Here's the catch: computers route traffic by number, but people remember names.",
+            "Before every click, a tiny lookup you never see has to work, and the old hand-kept list of names stopped scaling decades ago.",
+            "So how does a name become a route, reliably and in milliseconds?",
+        ], problem_visual),
         Scene(1, CHAPTERS[1], [                # intro + disclaimer from contexts/profile/profile.md
             "Welcome to Infernetes. I'm Bibhu, a cloud and AI architect.",
             "Let's break down DNS the hands-on way.",
             "Quick note: this is an independent video. The views here are my own, and I'm not representing any organization.",
         ], presenter_visual),
         Scene(2, CHAPTERS[2], [
-            "You type shop dot contoso dot com and press Enter.",
+            "In this video, you'll see exactly how that lookup works. You type shop.contoso.com and press Enter.",
             "But the network has no idea what that name means.",
             "It only understands numbers.",
-        ], hook_visual, say=["You type shop dot contoso dot com and press Enter.", None, None]),
+        ], hook_visual, say=["In this video, you'll see exactly how that lookup works. You type shop dot contoso dot com and press Enter.", None, None]),
         Scene(3, CHAPTERS[3], [
             "A domain name is the human-friendly name you type.",
             "An IP address is the number the network actually routes to.",

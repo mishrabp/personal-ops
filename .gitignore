@@ -17,5 +17,9 @@ __pycache__/
 /outputs/job-autopilot/
 /contexts/resumes/
 
+# youtube-playlist: OAuth client and sign-in token, generated specs and reports
+/contexts/youtube/
+/outputs/youtube-playlist/
+
 # Secrets
 .env
