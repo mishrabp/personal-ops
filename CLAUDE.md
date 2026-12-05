@@ -53,5 +53,5 @@ the job-autopilot profile `job-autopilot.yaml`) and `outputs/youtube-playlist/`.
   (YouTube OAuth client and token), `contexts/profile/` (presenter intro + photo, used by `infernetes-video`; removed
   from the repo 2026-12-05), `outputs/youtube-playlist/`,
   `outputs/job-autopilot/` (profile, tracker, shortlist, tailored resumes), `.env`.
-- The repo is the private GitHub repo `mishrabp/personal-ops`. Ask before making it public or pushing it anywhere else.
+- The repo `mishrabp/personal-ops` is **public** on GitHub (Bibhu, 2026-12-05): anything committed is visible to everyone. Ask before pushing it anywhere else.
 - Don't read `.env` unless a task needs a value from it.
