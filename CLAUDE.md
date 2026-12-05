@@ -50,8 +50,8 @@ the job-autopilot profile `job-autopilot.yaml`) and `outputs/youtube-playlist/`.
 ## Personal data (never commit)
 
 - Git-ignored, keep it that way: `contexts/voice/*.wav` (voice reference), `contexts/resumes/`, `contexts/youtube/`
-  (YouTube OAuth client and token), `outputs/youtube-playlist/`,
+  (YouTube OAuth client and token), `contexts/profile/` (presenter intro + photo, used by `infernetes-video`; removed
+  from the repo 2026-12-05), `outputs/youtube-playlist/`,
   `outputs/job-autopilot/` (profile, tracker, shortlist, tailored resumes), `.env`.
-- `contexts/profile/` (presenter intro + photo) is committed to the private GitHub repo `mishrabp/personal-ops` (Bibhu
-  approved, 2026-12-04). Ask before making the repo public or pushing it anywhere else.
+- The repo is the private GitHub repo `mishrabp/personal-ops`. Ask before making it public or pushing it anywhere else.
 - Don't read `.env` unless a task needs a value from it.

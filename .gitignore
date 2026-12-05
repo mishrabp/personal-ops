@@ -23,3 +23,6 @@ __pycache__/
 
 # Secrets
 .env
+
+# infernetes-video: presenter intro and photo, kept local only
+/contexts/profile/
