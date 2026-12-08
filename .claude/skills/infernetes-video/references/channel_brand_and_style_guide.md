@@ -35,7 +35,7 @@
 
 
 ## Narration Voice (MANDATORY)
-See `references/voice.md` (authoritative). Kokoro Indian male `hm_omega` for drafts and every revision; Bibhu's cloned voice (Chatterbox) only when he explicitly asks to finalise with his voice. Never mix voices in one video.
+See `references/voice.md` (authoritative). Every delivered video and Short is in Bibhu's cloned voice (Chatterbox, `render --voice cloned`); Kokoro Indian male `hm_omega` is only the draft/preview and the source the cloned voice converts. Never mix voices in one video.
 - Script register: short declarative sentences, one idea each, and an everyday analogy role for every component (API server = the front desk, etcd = the record book, scheduler = the seating host, controllers = the supervisors, kubelet = the station foreman, cloud controller = the Azure liaison).
 - Pronunciation helpers (add new ones to the skill's `scripts/voice/pronunciations.json` or the topic's `src/pronunciations.json`): spell out acronyms in the spoken text only (e.g. istiod → "istio-dee", NGINX → "engine-X", xDS → "x-D-S"); captions keep the written form.
 - Clarity: one running example per video, one-sentence definitions before use, before/after artefacts for any transformation; see `visual_and_animation_specs.md` → Explanation clarity rules.

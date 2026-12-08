@@ -7,7 +7,7 @@ the project skills in `.claude/skills/`; run every command from this folder (the
 
 | Skill | What it does | Status |
 |---|---|---|
-| `infernetes-video` | Infernetes explainer videos: main video, Shorts, thumbnails, docs; draft voice Kokoro `hm_omega`, final voice Bibhu's (Chatterbox) | **LOCKED** (see below) |
+| `infernetes-video` | Infernetes explainer videos: main video, Shorts, thumbnails, docs; Kokoro `hm_omega` for previews only; every delivered video in Bibhu's cloned voice (Chatterbox) | **LOCKED** (see below) |
 | `job-autopilot` | Finds matching jobs, lists them in `outputs/job-autopilot/applications/Shortlist.md` for approval, tailors resumes from `contexts/resumes/` and applies to the approved ones | Editable |
 | `youtube-playlist` | Creates a 10–20 song playlist for a genre in Bibhu's YouTube account via the YouTube Data API (OAuth client + token in `contexts/youtube/`, git-ignored) | Editable |
 | `dummy` | Minimal example skill | Editable |
@@ -21,7 +21,7 @@ this table.
 
 | Skill | Locked on | Unlock with |
 |---|---|---|
-| `.claude/skills/infernetes-video/` | 2026-12-04 (re-locked after the Problem Statement opening (built for curiosity) + Sources ending changes) | "unlock the skill" / "unlock the infernetes skill" |
+| `.claude/skills/infernetes-video/` | 2026-12-08 (re-locked after the change making Bibhu's cloned voice the default final render; earlier: Problem Statement opening + Sources ending) | "unlock the skill" / "unlock the infernetes skill" |
 
 - Locking means: the skill's files are read-only on disk and its SKILL.md opens with a LOCKED notice.
   - Lock: `find .claude/skills/<skill> -type f -not -path '*/assets/emoji/*' -exec chmod a-w {} +`

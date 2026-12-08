@@ -1,6 +1,6 @@
 # Narration Voice (authoritative)
 
-## Default: Kokoro TTS, for drafts and every revision
+## Kokoro TTS: the draft, preview and conversion source (never the delivered voice)
 - Kokoro **Indian male** voice `hm_omega` reading English with `lang="en-us"` (Bibhu picked it on 2026-12-04; override with `INFERNETES_KOKORO_VOICE`), speed 1.0; model `kokoro-v1.0.onnx` + `voices-v1.0.bin`
   (github.com/thewh1teagle/kokoro-onnx, release `model-files-v1.0`). `scripts/setup.py` downloads them to
   `~/.cache/infernetes/kokoro/` (override with `KOKORO_DIR`).
@@ -9,9 +9,9 @@
   voice sound most like Bibhu (a US male or the old female `af_heart` source sounded unlike him).
 - Pacing (built into the engine): 0.5 s lead-in, at least 0.8 s between captions or numbered steps, at least 1.2 s tail per scene and between chapters. Every standalone render must be 900 s or less.
 - Loudness: main −16 LUFS, Shorts −14 LUFS, true peak ≤ −1 dBTP, digital silence between lines, no music.
-- Use it for the main video and the Shorts until Bibhu says the video is final.
+- Use it for previews (`frames`, `render --voice kokoro --preview N`) and as the source the cloned voice converts. The delivered main video and Shorts always use Bibhu's cloned voice (below).
 
-## Bibhu's cloned voice via Chatterbox: prepared right after Kokoro, rendered when he asks
+## Bibhu's cloned voice via Chatterbox: prepared right after Kokoro, always the final
 - **Prepared automatically, line by line.** When `engine.py ... tts` has finished the male Kokoro lines, it starts
   `scripts/voice/clone_worker.py` in the Chatterbox env (`contexts/voice/.venv`, built by `./claude.sh`). Each Kokoro
   line is converted to Bibhu's voice with Chatterbox voice conversion (`ChatterboxVC`, reference WAV from
@@ -25,10 +25,9 @@
 - `engine.py ... clone` starts or resumes the workers (e.g. after a reboot) and prints `ready/total` lines.
 - Mode `INFERNETES_CLONE_MODE=speak` makes Chatterbox TTS read each line's text directly in his voice instead of
   converting Kokoro (his own prosody; slower; starts with `tts` since it needs no Kokoro). Same files, same render.
-- **Rendering with it, only when Bibhu asks** for his voice (e.g. "finalise with my voice"): `render --voice cloned`.
+- **Every delivered render uses it:** `render --voice cloned`.
   It waits for running workers to finish, then uses the cloned lines with the same timing rules as Kokoro. Never
-  switch on your own, never mix voices within one video; Shorts switch together with the main video unless he says
-  otherwise. If a line is missing and no worker can run, the engine stops: never fall back to Kokoro.
+  mix voices within one video; the main video and the Shorts always use the same voice. If a line is missing and no worker can run, the engine stops: never fall back to Kokoro.
 - Before a full run on a new reference or source voice, let Bibhu listen to the first converted lines.
 
 ### cloned-tts: whole scenes from text (Chatterbox TTS)

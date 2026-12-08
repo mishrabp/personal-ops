@@ -7,9 +7,9 @@ A topic is NOT done until every file below exists on disk. Written scripts or pr
 Use one dedicated `{topic-slug}` folder for each video. All package files for that video live inside it; do not place videos, Shorts, thumbnails or scripts directly in `outputs/inferenetes-videos/`.
 | # | File | What it is |
 |---|---|---|
-| 1 | `{topic-slug}.mp4` | Rendered main video, 16:9, 1920×1080, 30 fps, opening on a 3.0 s silent title slide that is fully drawn on frame 0 (no fade from black), `thumbnail_A` embedded as MP4 cover art, narrated per `references/voice.md` (Indian male Kokoro `hm_omega` for drafts, Bibhu's cloned voice only for the final), house style (`visual_and_animation_specs.md` → House Style) with burned-in captions, "Infernetes" watermark |
+| 1 | `{topic-slug}.mp4` | Rendered main video, 16:9, 1920×1080, 30 fps, opening on a 3.0 s silent title slide that is fully drawn on frame 0 (no fade from black), `thumbnail_A` embedded as MP4 cover art, narrated per `references/voice.md` in Bibhu's cloned voice (`render --voice cloned`; Indian male Kokoro `hm_omega` is only the preview and conversion source), house style (`visual_and_animation_specs.md` → House Style) with burned-in captions, "Infernetes" watermark |
 | 2 | `{topic-slug}.en.srt` | Captions timed to the rendered narration |
-| 3 | `shorts/short1_{slug}.mp4`, `shorts/short2_{slug}.mp4`, `shorts/short3_{slug}.mp4` | 2–3 RENDERED Shorts, 9:16, 1080×1920, 30 fps, frame 0 = fully drawn hook card (never black), that frame embedded as MP4 cover art, same voice as the main video + house style, burned-in captions, "Infernetes" watermark |
+| 3 | `shorts/short1_{slug}.mp4`, `shorts/short2_{slug}.mp4`, `shorts/short3_{slug}.mp4` | 2–3 RENDERED Shorts, 9:16, 1080×1920, 30 fps, frame 0 = fully drawn hook card (never black), that frame embedded as MP4 cover art, same cloned voice as the main video + house style, burned-in captions, "Infernetes" watermark |
 | 4 | `thumbnails/thumbnail_A_{slug}.png`, `_B_`, `_C_` | 3 RENDERED thumbnail images, 1280×720 PNG, under 2 MB, house title-card layout, "Infernetes" watermark |
 | 5 | `01_main_script_and_storyboard.md` | Verbatim voiceover + visual cues with real timestamps |
 | 6 | `02_youtube_shorts.md` | Shorts scripts matching the rendered Shorts |
