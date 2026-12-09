@@ -10,6 +10,8 @@ the project skills in `.claude/skills/`; run every command from this folder (the
 | `infernetes-video` | Infernetes explainer videos: main video, Shorts, thumbnails, docs; Kokoro `hm_omega` for previews only; every delivered video in Bibhu's cloned voice (Chatterbox) | **LOCKED** (see below) |
 | `job-autopilot` | Finds matching jobs, lists them in `outputs/job-autopilot/applications/Shortlist.md` for approval, tailors resumes from `contexts/resumes/` and applies to the approved ones | Editable |
 | `youtube-playlist` | Creates a 10–20 song playlist for a genre in Bibhu's YouTube account via the YouTube Data API (OAuth client + token in `contexts/youtube/`, git-ignored) | Editable |
+| `story-film` | Turns a brief storyline into a photoreal short film with six sub-agents (`.claude/agents/film-*.md`: scriptwriter, character designer, story reviewer, screenwriter, screenplay reviewer, director); **$0 only**: free Hugging Face ZeroGPU Spaces (`HF_TOKEN`), no paid APIs, GPU time hard-capped below the free quota (enforced in `film.py`); edit with ffmpeg; user approves before shooting | Editable |
+| `story-animation` | Copy of `story-film` for high-quality 3D animated films (big-studio feature look, original characters only); agents `.claude/agents/anim-*.md`; same **$0 only** guardrail, GPU quota ledger shared with story-film (`outputs/.zerogpu_ledger.jsonl`) | Editable |
 | `dummy` | Minimal example skill | Editable |
 
 ## Locked skills
@@ -33,7 +35,7 @@ this table.
 ## Outputs
 
 Skills write only under `outputs/`: `outputs/inferenetes-videos/<topic>/`, `outputs/job-autopilot/` (including
-the job-autopilot profile `job-autopilot.yaml`) and `outputs/youtube-playlist/`. Nothing generated goes anywhere else in the project.
+the job-autopilot profile `job-autopilot.yaml`), `outputs/youtube-playlist/`, `outputs/story-film/` and `outputs/story-animation/`. Nothing generated goes anywhere else in the project.
 
 ## Setup and dependencies
 
@@ -52,6 +54,7 @@ the job-autopilot profile `job-autopilot.yaml`) and `outputs/youtube-playlist/`.
 - Git-ignored, keep it that way: `contexts/voice/*.wav` (voice reference), `contexts/resumes/`, `contexts/youtube/`
   (YouTube OAuth client and token), `contexts/profile/` (presenter intro + photo, used by `infernetes-video`; removed
   from the repo 2026-12-05), `outputs/youtube-playlist/`,
-  `outputs/job-autopilot/` (profile, tracker, shortlist, tailored resumes), `.env`.
+  `outputs/job-autopilot/` (profile, tracker, shortlist, tailored resumes), `outputs/story-film/`, `outputs/story-animation/`, `.env`
+  (holds `HF_TOKEN`).
 - The repo `mishrabp/personal-ops` is **public** on GitHub (Bibhu, 2026-12-05): anything committed is visible to everyone. Ask before pushing it anywhere else.
 - Don't read `.env` unless a task needs a value from it.

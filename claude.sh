@@ -31,6 +31,7 @@ done
 # infernetes-video: ffmpeg/ffprobe encode and check videos; fonts-inter = house typography;
 # libcairo2 = drawing library loaded by cairocffi.
 # job-autopilot: poppler-utils = pdftotext, reads the user's PDF resumes.
+# story-film: ffmpeg/ffprobe also cut, conform and QC the generated films.
 APT_PACKAGES=(ffmpeg fonts-inter libcairo2 poppler-utils)
 if command -v apt-get >/dev/null 2>&1; then
   missing=()

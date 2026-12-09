@@ -21,6 +21,13 @@ __pycache__/
 /contexts/youtube/
 /outputs/youtube-playlist/
 
+# story-film: generated films, images, prompts and spend ledgers
+/outputs/story-film/
+# story-animation: same, for the animated films
+/outputs/story-animation/
+# shared ZeroGPU quota ledger (story-film, story-animation)
+/outputs/.zerogpu_ledger.jsonl
+
 # Secrets
 .env
 

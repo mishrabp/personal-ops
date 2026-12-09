@@ -26,4 +26,6 @@ dependencies = [
   "google-api-python-client>=2.100",
   "google-auth-oauthlib>=1.2",
   "google-auth-httplib2>=0.2",
+  # story-film: $0 generation on free Hugging Face ZeroGPU Spaces (with HF_TOKEN)
+  "gradio_client>=1.10",
 ]
